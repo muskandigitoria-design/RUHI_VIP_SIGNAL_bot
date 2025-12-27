@@ -1,7 +1,8 @@
 const TelegramBot = require("node-telegram-bot-api");
 
 // 👉 Your Bot Token
-const token = "YOUR_BOT_TOKEN_HERE";
+const token = process.env.BOT_TOKEN;
+
 
 // 👉 Create bot
 const bot = new TelegramBot(token, { polling: true });
@@ -68,3 +69,4 @@ bot.on("callback_query", (query) => {
 
   bot.answerCallbackQuery(query.id);
 });
+
